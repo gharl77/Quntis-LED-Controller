@@ -198,7 +198,21 @@ button:
     on_press:
       - light.turn_on: { id: lampe, brightness: 30%, color_temperature: 3000 K }
 
+# Reads why the ESP32 last restarted.
+debug:
+
 sensor:
+  # When the ESP32 last started: it changes only on a restart.
+  - platform: uptime
+    type: timestamp
+    name: "Dernier démarrage"
+    entity_category: diagnostic
+  - platform: wifi_signal
+    name: "Signal WiFi"
+    entity_category: diagnostic
+    update_interval: 60s
+    filters:
+      - delta: 3
   - platform: template
     name: "Paquets radio reçus"
     icon: mdi:radio-tower
@@ -239,6 +253,11 @@ sensor:
 
 # The last remote packet: command, brightness, color temperature and backlight.
 text_sensor:
+  - platform: debug
+    reset_reason:
+      name: "Raison du dernier redémarrage"
+      icon: mdi:restart-alert
+      entity_category: diagnostic
   # Updated on each press by on_remote, instead of being polled.
   - platform: template
     id: dernier_paquet

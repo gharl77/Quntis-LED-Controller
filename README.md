@@ -51,6 +51,7 @@ The remote has these controls:
 | Time-of-day switch | Makes the light warm at night and cooler in the middle of the day |
 | Firmware update | Offers new versions of the ready-made firmware, with the quick install |
 | Diagnostic sensors | Radio packets received, presses recognized, the last press's length, and the last packet's values. They update Home Assistant only when they change |
+| Health sensors | When the ESP32 last started, why it restarted, and its WiFi signal. They tell a restart from a WiFi dropout when the lamp becomes unavailable for a moment |
 
 - **Absolute values:** the lamp accepts any brightness and color temperature, not only the remote's presets. There is no step counting and no calibration.
 - **The remote stays in sync:** the ESP32 listens to the remote, so Home Assistant follows what you change with it.
